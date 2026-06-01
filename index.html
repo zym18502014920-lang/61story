@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fff8e9" />
+    <meta
+      name="description"
+      content="一封送给宝宝的六一绘本邀请函。"
+    />
+    <title>宝宝的六一绘本小冒险</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <button
+        class="music-toggle"
+        id="musicToggle"
+        type="button"
+        aria-label="暂停童话音乐"
+        aria-pressed="true"
+        hidden
+      >
+        <span class="music-toggle__note" aria-hidden="true">♪</span>
+        <span id="musicLabel">音乐开着</span>
+      </button>
+
+      <main class="storybook">
+        <section class="scene scene-cover is-active" data-scene="cover">
+          <div class="cover-sky" aria-hidden="true">
+            <span class="cloud cloud--one"></span>
+            <span class="cloud cloud--two"></span>
+            <span class="cover-star cover-star--one">★</span>
+            <span class="cover-star cover-star--two">★</span>
+            <span class="cover-star cover-star--three">★</span>
+          </div>
+
+          <article class="paper-card cover-card">
+            <p class="eyebrow">06 / 01 · 给宝宝</p>
+            <div class="envelope" aria-hidden="true">
+              <span class="envelope__flap"></span>
+              <span class="envelope__star">★</span>
+            </div>
+            <h1>
+              宝宝，今天有一封<br />
+              <span>来自童话世界</span>的邀请函。
+            </h1>
+            <p class="cover-copy">请收好今天的小朋友通行证。</p>
+            <button class="primary-button" id="startButton" type="button">
+              开启童话
+            </button>
+            <p class="tiny-note">轻轻点一下，会响起一小段童话音乐</p>
+          </article>
+        </section>
+
+        <section class="scene scene-map" data-scene="map" aria-hidden="true">
+          <header class="map-header">
+            <p class="eyebrow">寻找散落的小星星</p>
+            <h2>宝宝的六一小冒险</h2>
+            <p>地图上藏着 3 颗会发光的小星星，找到它们，就能打开礼物盒。</p>
+            <div class="progress-pill" aria-live="polite">
+              <span aria-hidden="true">★</span>
+              <span id="progressText">已找到 0/3 颗星星</span>
+            </div>
+          </header>
+
+          <div class="story-map">
+            <div class="map-cloud map-cloud--left" aria-hidden="true"></div>
+            <div class="map-cloud map-cloud--right" aria-hidden="true"></div>
+            <div class="map-path map-path--one" aria-hidden="true"></div>
+            <div class="map-path map-path--two" aria-hidden="true"></div>
+            <div class="map-hill map-hill--back" aria-hidden="true"></div>
+            <div class="map-hill map-hill--front" aria-hidden="true"></div>
+
+            <button
+              class="star-button star-button--flower"
+              type="button"
+              data-star="flower"
+              aria-label="寻找花丛里的星星"
+              aria-pressed="false"
+            >
+              <span class="star-button__star" aria-hidden="true">★</span>
+              <span class="star-button__label">花丛里的星星</span>
+            </button>
+
+            <div class="flower-patch flower-patch--left" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="flower-patch flower-patch--right" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+
+            <div class="little-house" aria-hidden="true">
+              <span class="little-house__roof"></span>
+              <span class="little-house__body">
+                <i class="little-house__window"></i>
+                <i class="little-house__door"></i>
+              </span>
+            </div>
+            <button
+              class="star-button star-button--house"
+              type="button"
+              data-star="house"
+              aria-label="寻找小房子旁边的星星"
+              aria-pressed="false"
+            >
+              <span class="star-button__star" aria-hidden="true">★</span>
+              <span class="star-button__label">小屋旁的星星</span>
+            </button>
+
+            <div class="map-moon" aria-hidden="true"></div>
+            <button
+              class="star-button star-button--moon"
+              type="button"
+              data-star="moon"
+              aria-label="寻找月亮旁边的星星"
+              aria-pressed="false"
+            >
+              <span class="star-button__star" aria-hidden="true">★</span>
+              <span class="star-button__label">月亮旁的星星</span>
+            </button>
+
+            <button
+              class="gift-button"
+              id="giftButton"
+              type="button"
+              disabled
+              aria-label="礼物盒尚未解锁"
+            >
+              <span class="gift-box" aria-hidden="true">
+                <i class="gift-box__lid"></i>
+                <i class="gift-box__body"></i>
+                <i class="gift-box__ribbon"></i>
+              </span>
+              <span id="giftLabel">集齐星星后开启</span>
+            </button>
+          </div>
+
+          <p class="map-footnote" id="mapFootnote">
+            星星很会躲猫猫，仔细看看花丛、小屋和月亮旁边。
+          </p>
+        </section>
+
+        <section class="scene scene-reveal" data-scene="reveal" aria-hidden="true">
+          <div class="reveal-sparkles" aria-hidden="true">
+            <i>★</i><i>·</i><i>★</i><i>·</i><i>★</i>
+          </div>
+          <article class="reveal-card">
+            <p class="eyebrow">六一限定 · 送给宝宝</p>
+            <h2>找到你啦，我的小朋友</h2>
+
+            <figure class="picture-frame">
+              <img
+                src="./assets/couple-storybook.png"
+                alt="一幅奶油色手绘绘本风的双人卡通画"
+              />
+              <figcaption>把今天的童话，好好收藏起来。</figcaption>
+            </figure>
+
+            <div class="love-letter">
+              <p>宝宝，六一快乐！</p>
+              <p>今天可以放心做我的小朋友。</p>
+              <p>希望你每天都有糖吃、有惊喜收，<br />也一直被我好好喜欢。</p>
+            </div>
+
+            <div class="wish-ticket">
+              <div class="wish-ticket__topline">
+                <span>NO. 0601</span>
+                <span>长期有效</span>
+              </div>
+              <p class="wish-ticket__kicker">CHILDREN'S DAY SPECIAL</p>
+              <h3>宝宝专属六一愿望券</h3>
+              <p>凭券可以向我许愿一次，<br />我会认真实现。</p>
+              <div class="wish-ticket__footer">
+                <span>盖章人：你的男朋友</span>
+                <strong aria-label="长期有效印章">长期<br />有效</strong>
+              </div>
+            </div>
+
+            <button class="secondary-button" id="replayButton" type="button">
+              再看一次童话
+            </button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="star-dialog" id="starDialog">
+      <form method="dialog" class="star-dialog__card">
+        <span class="dialog-star" aria-hidden="true">★</span>
+        <p id="starMessage"></p>
+        <button class="primary-button primary-button--small" type="submit">
+          收下这颗星星
+        </button>
+      </form>
+    </dialog>
+
+    <script src="./storybook-state.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
